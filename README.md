@@ -1,7 +1,7 @@
 # softcam
 
 A smooth camera on the right stick for FFXI, like the one of FFXIV. Made for XI on Anything with a controller.
-Version 1.4, by AndreWesleyPS.
+Version 1.4.1, by AndreWesleyPS.
 
 <img src="docs/screenshots/softcam.jpg" alt="The options window of softcam" width="540">
 

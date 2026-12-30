@@ -1,6 +1,6 @@
 addon.name = 'softcam';
 addon.author = 'AndreWesleyPS';
-addon.version = '1.4';
+addon.version = '1.4.1';
 addon.desc = 'Smooth camera on the right stick, like FFXIV (/softcam).';
 
 --[[
@@ -332,12 +332,16 @@ end
 
 -- Enquanto a janela esta aberta ela avisa os outros addons (o pulo, o mapa). '1s' = botoes ocupados, mas o menu
 -- do Start pode abrir por cima. So um '1' exato (outra janela) fecha esta.
-local told_at = 0;
+local told_at, telling, raised_at = 0, false, -1;
 
+-- O terceiro numero do RaiseEvent e o tamanho do recado: com 1, o '1s' chegava como '1' e a janela se fechava.
 local function raise(open)
+    local data = open and '1s' or '0';
+    telling, raised_at = true, os.clock();
     pcall(function()
-        AshitaCore:GetPluginManager():RaiseEvent('xiui_menu_open', open and '1s' or '0', 1);
+        AshitaCore:GetPluginManager():RaiseEvent('xiui_menu_open', data, #data);
     end);
+    telling = false;
 end
 
 -- quiet: outra janela tomou o lugar; dizer "fechado" apagaria o aviso dela.
@@ -355,6 +359,8 @@ end
 
 -- Outro menu aberto (Start, XIUI): a janela fecha, para o D-pad nao mover os dois.
 ashita.events.register('plugin_event', 'softcam_menu', function(e)
+    -- O proprio aviso nao conta, nem que chegue cortado ou um quadro depois.
+    if telling or os.clock() - raised_at < 0.1 then return; end
     if e.name == 'xiui_menu_open' and (tostring(e.data):gsub('%z+$', '')) == '1' and os.clock() - opened > 0.5 then
         shut(true);
     end

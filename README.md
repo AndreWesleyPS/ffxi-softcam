@@ -3,6 +3,8 @@
 A smooth camera on the right stick for FFXI, like the one of FFXIV. Made for XI on Anything with a controller.
 Version 1.4, by AndreWesleyPS.
 
+<img src="docs/screenshots/softcam.jpg" alt="The options window of softcam" width="540">
+
 ## Install
 
 Download the repository (**Code > Download ZIP**), and put the files in a folder named `softcam` inside `Ashita\addons\`. Then type `/addon load softcam`.
